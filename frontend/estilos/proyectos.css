@@ -1,0 +1,93 @@
+/*
+  PROYECTOS
+  Una lista de filas que se abren y se cierran.
+  <details> y <summary> son etiquetas de HTML que ya saben hacer eso solas.
+*/
+
+
+/* La lista la llena scripts/proyectos.js. Mientras está vacía se le guarda su sitio,
+   para que lo de abajo no brinque cuando aparece. */
+#lista-proyectos:empty {
+  min-height: 100vh;
+}
+
+details {
+  border-top: 1px solid;
+}
+
+details:last-child {
+  border-bottom: 1px solid;
+}
+
+summary {
+  align-items: baseline;
+  padding: 1.25rem 0;
+  cursor: pointer;
+}
+
+/* Quita el triángulo que pone el navegador */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary h3 {
+  font-size: clamp(1.875rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+/* Un texto corto y, en la otra punta, el círculo */
+summary span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Vacío es cerrado, lleno es abierto */
+summary span::after {
+  content: '';
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0.2rem solid;
+  border-radius: 50%;
+}
+
+summary:hover span::after {
+  background: linear-gradient(to right, transparent 50%, var(--texto) 50%) border-box;
+}
+
+details[open] summary span::after {
+  background: var(--texto);
+}
+
+.detalle {
+  padding: 0.5rem 0 3rem;
+}
+
+/* La captura puede ser de cualquier tamaño: aquí se recorta sola */
+.foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid black;
+  filter: grayscale(1);
+  transition: filter 0.3s, border-color 0.9s;
+}
+
+.foto img:hover {
+  filter: none;
+}
+
+.negro .foto img {
+  border-color: white;
+}
+
+.foto + .iconos {
+  margin-top: 1.5rem;
+}
+
+.detalle p {
+  margin-bottom: 1.5rem;
+}

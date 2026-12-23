@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es" data-color="blanco">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omar Polanco, desarrollador full-stack</title>
+  <meta name="description" content="Desarrollador full-stack junior en Santo Domingo. Proyectos, experiencia y contacto.">
+
+  <!-- Lo que se ve cuando compartes el enlace en WhatsApp o LinkedIn -->
+  <meta property="og:title" content="Omar Polanco, desarrollador full-stack">
+  <meta property="og:description" content="Desarrollador full-stack junior en Santo Domingo.">
+  <meta property="og:image" content="https://portfolio-web7qek.vercel.app/imagenes/vista-previa.png">
+
+  <link rel="icon" href="imagenes/icono.svg">
+
+  <!-- Los estilos: primero lo que comparte toda la página y después cada parte -->
+  <link rel="stylesheet" href="estilos/base.css">
+  <link rel="stylesheet" href="estilos/iconos.css">
+  <link rel="stylesheet" href="estilos/menu.css">
+  <link rel="stylesheet" href="estilos/inicio.css">
+  <link rel="stylesheet" href="estilos/color.css">
+  <link rel="stylesheet" href="estilos/proyectos.css">
+  <link rel="stylesheet" href="estilos/sobre-mi.css">
+  <link rel="stylesheet" href="estilos/certificados.css">
+  <link rel="stylesheet" href="estilos/contacto.css">
+
+  <!-- Si la última vez elegiste negro, la página abre en negro -->
+  <script>
+    if (localStorage.getItem('color') === 'negro') {
+      document.documentElement.dataset.color = 'negro';
+      document.documentElement.classList.add('negro');
+    }
+  </script>
+
+  <!-- Los datos van antes que los scripts que los usan.
+       "defer" es para que esperen a que la página esté lista. -->
+  <script src="datos/proyectos.js" defer></script>
+  <script src="datos/certificados.js" defer></script>
+  <script src="scripts/utilidades.js" defer></script>
+  <script src="scripts/color.js" defer></script>
+  <script src="scripts/menu.js" defer></script>
+  <script src="scripts/proyectos.js" defer></script>
+  <script src="scripts/sobre-mi.js" defer></script>
+  <script src="scripts/certificados.js" defer></script>
+  <script src="scripts/contacto.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Pasa por encima de todo cuando cambia el color -->
+  <div class="cortina"></div>
+
+
+  <!-- ==================== MENÚ ==================== -->
+  <!-- Se queda arriba mientras bajas. La O pequeña sale cuando la grande se va de la pantalla. -->
+
+  <nav class="iconos">
+    <button class="icono o-chica" aria-label="Cambiar el color de la página"><span>Color</span></button>
+    <a class="icono" href="#proyectos"><img src="imagenes/iconos/carpeta.svg" alt=""><span>Proyectos</span></a>
+    <a class="icono" href="#sobre-mi"><img src="imagenes/iconos/persona.svg" alt=""><span>Sobre mí</span></a>
+    <a class="icono" href="#contacto"><img src="imagenes/iconos/sobre.svg" alt=""><span>Contacto</span></a>
+  </nav>
+
+
+  <!-- ==================== INICIO ==================== -->
+
+  <header class="columnas">
+    <!-- La O del nombre es un botón que cambia el color de la página -->
+    <h1 aria-label="Omar Polanco">
+      <button class="o-grande" aria-label="O: toca para cambiar la página entre blanco y negro">O <span class="pista">Toca</span></button>mar<br>
+      Polanco
+    </h1>
+
+    <p class="presentacion">
+      Soy Jaroly Omar Polanco, desarrollador full-stack junior en Santo Domingo.
+      Hago aplicaciones web completas, desde la base de datos hasta la pantalla que usa la gente.
+    </p>
+  </header>
+
+
+  <main>
+
+    <!-- ==================== PROYECTOS ==================== -->
+    <!-- Esta lista se llena sola con lo que hay en datos/proyectos.js -->
+
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+      <div id="lista-proyectos"></div>
+    </section>
+
+
+    <!-- ==================== SOBRE MÍ ==================== -->
+    <!-- Una hoja de papel con el título. Mientras bajas, los dedos salen de uno en uno y la rompen.
+         La descripción (.adentro) está detrás de la hoja y se ve por el hueco. -->
+
+    <section id="sobre-mi">
+      <div class="escena">
+        <!-- El título va dos veces: cada mitad de la hoja se lleva su pedazo -->
+        <div class="papel">
+          <h2>Sobre mí</h2>
+          <span aria-hidden="true">Sobre mí</span>
+        </div>
+
+        <!-- El borde roto: su sombra en la hoja, una línea gris y el filo blanco -->
+        <svg class="filo" aria-hidden="true">
+          <polygon class="gris" />
+          <polygon class="blanco" />
+        </svg>
+
+        <!-- Lo que se mueve con el borde: primero los pedazos de papel y encima los dedos.
+             --fila   a qué altura va (0 es el medio)
+             --orden  cuál dedo sale primero -->
+        <div class="ventana">
+          <div class="pieza lado-izquierdo" style="--fila: -150"><img src="imagenes/manos/papel-izquierdo-1.webp" alt=""></div>
+          <div class="pieza lado-izquierdo" style="--fila: 100"><img src="imagenes/manos/papel-izquierdo-2.webp" alt=""></div>
+          <div class="pieza lado-derecho" style="--fila: -155"><img src="imagenes/manos/papel-derecho-1.webp" alt=""></div>
+          <div class="pieza lado-derecho" style="--fila: -28"><img src="imagenes/manos/papel-derecho-2.webp" alt=""></div>
+          <div class="pieza lado-derecho" style="--fila: 115"><img src="imagenes/manos/papel-derecho-3.webp" alt=""></div>
+
+          <div class="pieza dedo lado-izquierdo" style="--fila: -226; --orden: 0"><img src="imagenes/manos/dedo-izquierdo-1.webp" alt=""></div>
+          <div class="pieza dedo lado-derecho" style="--fila: -226; --orden: 1"><img src="imagenes/manos/dedo-derecho-1.webp" alt=""></div>
+          <div class="pieza dedo lado-izquierdo" style="--fila: -78; --orden: 2"><img src="imagenes/manos/dedo-izquierdo-2.webp" alt=""></div>
+          <div class="pieza dedo lado-derecho" style="--fila: -84; --orden: 3"><img src="imagenes/manos/dedo-derecho-2.webp" alt=""></div>
+          <div class="pieza dedo lado-izquierdo" style="--fila: 31; --orden: 4"><img src="imagenes/manos/dedo-izquierdo-3.webp" alt=""></div>
+          <div class="pieza dedo lado-derecho" style="--fila: 35; --orden: 5"><img src="imagenes/manos/dedo-derecho-3.webp" alt=""></div>
+          <div class="pieza dedo lado-izquierdo" style="--fila: 165; --orden: 6"><img src="imagenes/manos/dedo-izquierdo-4.webp" alt=""></div>
+          <div class="pieza dedo lado-derecho" style="--fila: 192; --orden: 7"><img src="imagenes/manos/dedo-derecho-4.webp" alt=""></div>
+        </div>
+      </div>
+
+      <!-- Cada renglón aparece después del anterior, según su --orden -->
+      <div class="adentro al-reves">
+        <div class="descripcion">
+          <p style="--orden: 0">
+            Trabajo como programador en COLEMON desde enero de 2026 y estudio
+            Ingeniería de Software en la Universidad del Caribe (UNICARIBE).
+          </p>
+          <p style="--orden: 1">
+            Me gusta el código que otra persona puede abrir y entender.
+            Entre una solución ingeniosa y una simple, elijo la simple.
+          </p>
+
+          <dl>
+            <div style="--orden: 2">
+              <dt>En el trabajo uso</dt>
+              <dd>C#, .NET, React y SQL Server</dd>
+            </div>
+            <div style="--orden: 3">
+              <dt>En mis proyectos he usado</dt>
+              <dd>Java, Spring Boot, Angular, React Native, TypeScript, Python, FastAPI, PostgreSQL y Docker</dd>
+            </div>
+            <div style="--orden: 4">
+              <dt>En cursos he visto</dt>
+              <dd>MySQL, Django, GitLab CI/CD y AWS</dd>
+            </div>
+            <div style="--orden: 5">
+              <dt>Hablo</dt>
+              <dd>Español nativo e inglés A2</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== CERTIFICADOS ==================== -->
+    <!-- El libro se llena solo con lo que hay en datos/certificados.js -->
+
+    <section id="certificados">
+      <h2>Certificados</h2>
+
+      <div class="mesa">
+        <button class="borde" id="anterior" aria-label="Hoja anterior"><img src="imagenes/iconos/anterior.svg" alt=""></button>
+        <div class="libro"></div>
+        <button class="borde" id="siguiente" aria-label="Hoja siguiente"><img src="imagenes/iconos/siguiente.svg" alt=""></button>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ==================== CONTACTO ==================== -->
+
+  <footer id="contacto">
+    <!-- Las manos son tres imágenes del mismo tamaño, puestas en el mismo lugar.
+         Las dos manos van detrás del celular y el pulgar va delante, porque toca la pantalla.
+         El celular lo hace el CSS. -->
+    <div class="celular">
+      <img class="mano derecha" src="imagenes/manos/derecha.webp" alt="">
+      <img class="mano" src="imagenes/manos/izquierda.webp" alt="">
+
+      <div class="cuerpo">
+        <div class="pantalla">
+          <h2>Contáctame</h2>
+          <div class="iconos">
+            <a class="icono" href="https://wa.me/18299225649"><img src="imagenes/logos/whatsapp.svg" alt=""><span>WhatsApp</span></a>
+            <a class="icono" href="https://www.linkedin.com/in/jarolyomarpolanco"><img src="imagenes/logos/linkedin.svg" alt=""><span>LinkedIn</span></a>
+            <a class="icono" href="https://github.com/OmarP-J"><img src="imagenes/logos/github.svg" alt=""><span>GitHub</span></a>
+            <a class="icono" href="mailto:j.omar.polanco.j@gmail.com"><img src="imagenes/iconos/sobre.svg" alt=""><span>j.omar.polanco.j<br>@gmail.com</span></a>
+          </div>
+        </div>
+      </div>
+
+      <img class="mano derecha pulgar" src="imagenes/manos/pulgar.webp" alt="">
+    </div>
+  </footer>
+
+</body>
+
+</html>

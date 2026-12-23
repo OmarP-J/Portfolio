@@ -1,0 +1,101 @@
+/*
+  MENÚ
+  La barra de arriba. Se queda pegada mientras bajas.
+  La O pequeña llega rodando desde la O grande del nombre: ese viaje lo empieza scripts/menu.js.
+*/
+
+
+/* ---------- La barra ---------- */
+
+nav {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  justify-content: flex-end;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* Está a la derecha, así que rueda para el otro lado */
+@media (hover: hover) {
+  nav .icono::before,
+  nav .icono img {
+    grid-area: 1 / 1;
+  }
+
+  nav .icono span {
+    grid-area: 1 / 2;
+  }
+
+  nav .icono:hover img,
+  nav .icono:focus-visible img {
+    rotate: -360deg;
+  }
+
+  nav .icono:hover::after {
+    inset: 0 0 0 -1.25rem;
+  }
+
+  /* El nombre de la O espera a que ella llegue */
+  .o-chica span {
+    opacity: calc(var(--viaje) * 10 - 9);
+  }
+}
+
+/* En celular, los nombres cuelgan debajo del menú y se van al bajar,
+   para no tapar la página */
+@media (hover: none) {
+  nav.iconos {
+    gap: 1.5rem;
+  }
+
+  nav .icono {
+    position: relative;
+  }
+
+  nav span {
+    position: absolute;
+    top: 100%;
+    white-space: nowrap;
+    transition: opacity 0.3s;
+  }
+
+  .bajando nav span,
+  .o-chica span {
+    opacity: 0;
+  }
+}
+
+
+/* ---------- El viaje de la O pequeña ---------- */
+
+/* 0 es encima de la O grande y 1 es en su sitio del menú.
+   @property avisa que es un número, para que el navegador lo pueda llevar poco a poco. */
+@property --viaje {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* En el primer cuarto del viaje sube y se encoge, y rueda todo el camino.
+   La cuenta a * a * (3 - 2 * a) hace que salga y llegue suave.
+   scripts/menu.js pone y quita la palabra "bajando", y dice dónde está la O grande: --x, --y y --tamano. */
+.o-chica {
+  --viaje: 0;
+  --cuarto: clamp(0, var(--viaje) * 4, 1);
+  --sube: calc(var(--cuarto) * var(--cuarto) * (3 - 2 * var(--cuarto)));
+  --rueda: calc(var(--viaje) * var(--viaje) * (3 - 2 * var(--viaje)));
+
+  visibility: hidden;
+  transform-origin: calc(var(--circulo) / 2);
+  translate: calc(var(--x) * (1 - var(--rueda))) calc(var(--y) * (1 - var(--sube)));
+  scale: calc(var(--tamano) + (1 - var(--tamano)) * var(--sube));
+  transition: --viaje 1.2s linear, visibility 1.2s linear;
+}
+
+.bajando .o-chica {
+  --viaje: 1;
+  visibility: visible;
+}

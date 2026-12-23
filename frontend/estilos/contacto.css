@@ -1,0 +1,193 @@
+/*
+  CONTACTO
+  La página empieza blanca y termina negra, con dos manos que te traen un celular.
+  scripts/contacto.js avisa cuándo entran. Lo demás se mueve solo desde aquí.
+*/
+
+
+/* ---------- El final de la página ---------- */
+
+footer {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin-top: clamp(4rem, 9vw, 9rem);
+  padding-top: 5rem;
+  background: var(--fondo);
+  color: var(--texto);
+  border-radius: 50% 50% 0 0 / 20vw 20vw 0 0;
+  overflow: clip;
+}
+
+/* Al bajar, la curva negra del final se abre hasta llenar la pantalla.
+   El navegador que no sepa hacerlo deja la curva quieta. */
+@supports (animation-timeline: view()) {
+  footer {
+    animation: abrir linear both;
+    animation-timeline: view();
+    animation-range: entry;
+  }
+}
+
+@keyframes abrir {
+  from { border-radius: 50% 50% 0 0 / 50vw 50vw 0 0; }
+  to   { border-radius: 50% 50% 0 0 / 0; }
+}
+
+
+/* ---------- La entrada del celular ---------- */
+
+/* 0 es fuera de la pantalla y apagado, y 1 es en su sitio y encendido.
+   Todo sale de ese número. Si te devuelves a mitad de camino, pasa lo mismo al revés, como una película. */
+@property --entrada {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* El celular ocupa el 62% del ancho, sin pasarse del alto que deja libre el menú (4rem).
+   Lo de adentro se mide en cqi, que es el 1% del ancho del celular, y por eso crece con él. */
+.celular {
+  --ancho: max(12.5rem, min(62vw, (100vh - 4rem) * 0.38, 24rem));
+
+  --entrada: 0;
+  --llega: clamp(0, var(--entrada) / 0.45, 1);               /* 1. sube la mano izquierda con el celular */
+  --acerca: clamp(0, (var(--entrada) - 0.3) / 0.35, 1);      /* 2. se acerca la mano derecha */
+  --aprieta: clamp(0, (var(--entrada) - 0.64) / 0.08, 1);    /* 3. el pulgar toca la pantalla */
+  --destello: clamp(0, (var(--entrada) - 0.71) / 0.17, 1);   /* 4. sale una luz de donde tocó */
+  --luz: clamp(0, (var(--entrada) - 0.8) / 0.2, 1);          /* 5. detrás de la luz aparece el contacto */
+
+  position: relative;
+  container-type: inline-size;
+  width: var(--ancho);
+  aspect-ratio: 71.5 / 146;
+  margin-bottom: clamp(1rem, 100vh - 5rem - var(--ancho) * 2.05, var(--ancho) * 0.5);  /* sitio para los brazos, o el que sobre */
+  translate: 0 calc(160% * (1 - var(--llega)) * (1 - var(--llega)));  /* multiplicado por sí mismo, frena suave */
+  transition: --entrada 2.2s linear;
+}
+
+/* scripts/contacto.js pone esta palabra cuando su sitio ya se ve completo */
+.celular.llego {
+  --entrada: 1;
+}
+
+
+/* ---------- Las manos ---------- */
+
+/* Las imágenes son más grandes que el celular porque traen los brazos */
+.mano {
+  position: absolute;
+  top: 30%;
+  left: -145%;
+  width: 375%;
+  filter: invert(var(--voltear));
+  pointer-events: none;
+}
+
+/* La derecha entra desde la esquina de abajo */
+.derecha {
+  --falta: calc((1 - var(--acerca)) * (1 - var(--acerca)));
+  translate: calc(18% * var(--falta)) calc(80% * var(--falta));
+}
+
+/* El pulgar viene levantado y baja a tocar la pantalla. Gira desde su coyuntura. */
+.pulgar {
+  transform-origin: 80.4% 61.3%;
+  rotate: calc(7deg * (1 - var(--aprieta)));
+}
+
+
+/* ---------- El celular ---------- */
+
+/* Los botones de los lados: tres a la izquierda y uno a la derecha */
+.celular::before,
+.celular::after {
+  content: '';
+  position: absolute;
+  width: 1.2%;
+}
+
+.celular::before {
+  top: 13%;
+  left: -1.2%;
+  height: 21%;
+  background: linear-gradient(
+    var(--texto) 18%, transparent 18% 38%,
+    var(--texto) 38% 66%, transparent 66% 76%,
+    var(--texto) 76%
+  );
+}
+
+.celular::after {
+  top: 19%;
+  right: -1.2%;
+  height: 10%;
+  background: var(--texto);
+}
+
+.cuerpo {
+  position: absolute;
+  inset: 0;
+  padding: 4cqi;
+  border-radius: 16cqi;
+  background: var(--texto);
+  box-shadow: 0 0 0 1px var(--gris);  /* un filo fino, para que no se pegue con las manos */
+}
+
+
+/* ---------- La pantalla ---------- */
+
+/* El vidrio, y la luz que crece en círculo desde el pulgar */
+.cuerpo::before {
+  content: '';
+  position: absolute;
+  inset: 4cqi;
+  border-radius: 12cqi;
+  background: radial-gradient(
+    circle at 79% 95%,
+    var(--texto) calc(100% * var(--destello)),
+    var(--fondo) calc(100% * var(--destello))
+  );
+}
+
+.pantalla {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 14cqi 8cqi 20cqi;
+  border-radius: 12cqi;
+  background: var(--fondo);
+  clip-path: circle(calc(135% * var(--luz)) at 79% 95%);
+}
+
+.pantalla h2 {
+  margin: 0;
+  font-size: 14.8cqi;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* Un icono debajo del otro */
+.pantalla .iconos {
+  flex-direction: column;
+  align-items: start;
+  gap: 4.5cqi;
+}
+
+.pantalla .icono {
+  --circulo: max(2.5rem, 19.5cqi);
+
+  align-items: center;
+  font-size: max(0.8125rem, 5.8cqi);
+  line-height: 1.15;
+}
+
+/* En celular, el nombre va al lado y no debajo */
+@media (hover: none) {
+  .pantalla .icono {
+    grid-auto-flow: column;
+    gap: 3.5cqi;
+  }
+}

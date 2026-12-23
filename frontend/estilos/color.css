@@ -1,0 +1,60 @@
+/*
+  CAMBIO DE COLOR
+  La O que gira y la cortina que pasa la página de blanco a negro.
+  Quien la mueve es scripts/color.js.
+*/
+
+
+/* ---------- La O ---------- */
+
+/* Las dos O son un círculo mitad blanco y mitad negro que siempre está girando.
+   Giran a la vez, para que no se note cuando una sale de la otra.
+   La sombra separa la O de las letras cuando les pasa por encima. */
+.o-grande::before,
+.o-chica::before {
+  border: calc(var(--circulo) / 6) solid var(--texto);
+  background: linear-gradient(to right, var(--fondo) 50%, var(--texto) 50%) border-box;
+  box-shadow: 0 0 0 calc(var(--circulo) / 16) var(--fondo);
+  animation: girar 4s linear infinite;
+}
+
+@keyframes girar {
+  to { rotate: 360deg; }
+}
+
+
+/* ---------- La cortina ---------- */
+
+/* Es una hoja blanca del tamaño de la pantalla que voltea
+   los colores de lo que tiene debajo ("difference"): lo blanco se ve negro y lo negro, blanco.
+   La página sigue viva detrás, así que puedes bajar o tocar lo que sea mientras la cortina pasa.
+   Cada foto lleva su propia cortina. Volteada dos veces, la foto se ve normal. */
+.cortina,
+.foto::after {
+  content: '';
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  background: white;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  visibility: hidden;
+  translate: 100%;  /* abierta: espera a la derecha, fuera de la pantalla */
+}
+
+.negro .cortina,
+.negro .foto::after {
+  translate: 0;     /* cerrada */
+}
+
+/* Solo se usa mientras cambia el color */
+.cambiando .cortina,
+.cambiando .foto::after {
+  visibility: visible;
+  transition: translate 0.9s ease-in-out;
+}
+
+/* Recorta la cortina de la foto para que no se salga de ella */
+.foto {
+  clip-path: inset(0);
+}
