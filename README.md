@@ -126,7 +126,7 @@ Si los proyectos o los certificados no aparecen, casi siempre falta una coma o u
 
 ## Publicarla
 
-Vercel publica cada cambio que llega a `main`. En el proyecto de Vercel, la carpeta raíz es `frontend`. El archivo `vercel.json` le avisa que no hay nada que compilar y hace que la letra llegue primero.
+Vercel publica cada cambio que llega a `main`. En el proyecto de Vercel, la carpeta raíz es `frontend`. El archivo `vercel.json` le avisa tres cosas: que no hay nada que compilar, que la letra va primero y a dónde mandar los enlaces de la versión anterior, como `/projects`.
 
 Si cambia la dirección de la página, hay que cambiarla también en `og:image`, al principio de `index.html`. Es la imagen que sale al compartir el enlace.
 

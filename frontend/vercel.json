@@ -2,6 +2,12 @@
   "framework": null,
   "buildCommand": null,
   "outputDirectory": ".",
+  "redirects": [
+    { "source": "/projects/:id*", "destination": "/#proyectos" },
+    { "source": "/about", "destination": "/#sobre-mi" },
+    { "source": "/approach", "destination": "/#sobre-mi" },
+    { "source": "/contact", "destination": "/#contacto" }
+  ],
   "headers": [
     {
       "source": "/",
