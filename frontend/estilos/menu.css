@@ -60,11 +60,14 @@ nav {
     top: 100%;
     white-space: nowrap;
     transition: opacity 0.3s;
+    will-change: opacity;  /* para que no quede un pedazo pintado cuando se van */
   }
 
+  /* Aunque no se vean siguen ahí: sin "pointer-events" recibirían los toques */
   .bajando nav span,
   .o-chica span {
     opacity: 0;
+    pointer-events: none;
   }
 }
 

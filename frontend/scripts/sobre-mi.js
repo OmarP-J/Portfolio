@@ -56,7 +56,7 @@ const PUNTA = 175;  // lo que mide cada punta. Las puntas no se estiran
 const sobreMi = document.querySelector('#sobre-mi');
 const escena = document.querySelector('.escena');    // la hoja con todo lo que lleva encima
 const papel = document.querySelector('.papel');
-const lineasDelFilo = document.querySelectorAll('.filo polygon');
+const lineasDelFilo = document.querySelectorAll('.filo path');
 const ventana = document.querySelector('.ventana');  // el espacio donde cabe la apertura
 const descripcion = document.querySelector('.descripcion');
 
@@ -97,6 +97,8 @@ function medir() {
     ancho: ventana.offsetWidth / 2 / 340,  // lo mismo que u, pero para lo que se abre hacia los lados
     lados,
     alto: lados + PUNTA * u,
+    anchoHoja: papel.offsetWidth,
+    altoHoja: papel.offsetHeight,
     centroX: papel.offsetWidth / 2,
     centroY: ventana.offsetTop + espacio,
     sobra: Math.max(texto - 24 * u - lados, 0) * 2,  // lo que no cabe en una pantalla chiquita
@@ -256,29 +258,39 @@ function calcularBorde(jalado) {
   });
 }
 
-// Junta los dos lados del borde: baja por la derecha y sube por la izquierda
-function darLaVuelta(borde) {
-  const deBajada = borde.map((punto) => [punto.derecha, punto.y]);
-  const deSubida = borde.map((punto) => [punto.izquierda, punto.y]).reverse();
-  return [...deBajada, ...deSubida].map(([x, y]) => [x.toFixed(1), y.toFixed(1)]);
+// Separa el borde en huecos: grupos de puntos seguidos que están abiertos más de "minimo" píxeles.
+// Lo que está cerrado se queda fuera, porque en algunas pantallas se vería una hilera de puntitos.
+function buscarHuecos(borde, minimo) {
+  const huecos = [[]];
+
+  for (const punto of borde) {
+    huecos.at(-1).push(punto);
+    const cerrado = punto.derecha - punto.izquierda <= minimo;
+    if (cerrado) huecos.push([punto]);  // aquí termina en punta un hueco, y empieza en punta el que sigue
+  }
+  return huecos.filter((hueco) => hueco.length > 2);  // con dos puntos o menos no hay nada abierto
 }
 
-// Primero va la hoja completa y después el hueco. "evenodd" quita lo que está dentro de los dos.
+// Dibuja un hueco: baja por la derecha, sube por la izquierda y se cierra.
+// M, L y Z son del idioma de los dibujos SVG: empieza aquí, línea hasta aquí y cierra.
+function dibujarHueco(hueco) {
+  const deBajada = hueco.map((punto) => `${punto.derecha.toFixed(1)} ${punto.y.toFixed(1)}`);
+  const deSubida = hueco.map((punto) => `${punto.izquierda.toFixed(1)} ${punto.y.toFixed(1)}`).reverse();
+  return `M${[...deBajada, ...deSubida].join('L')}Z`;
+}
+
+// Primero va la hoja completa y después los huecos. "evenodd" quita lo que está dentro de los dos.
 function recortarHoja(borde) {
-  const hueco = darLaVuelta(borde).map(([x, y]) => `${x}px ${y}px`);
-  papel.style.clipPath = `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${hueco.join()}, ${hueco[0]})`;
+  const { anchoHoja, altoHoja } = medidas;
+  const hoja = `M0 0L${anchoHoja} 0L${anchoHoja} ${altoHoja}L0 ${altoHoja}Z`;
+  const huecos = buscarHuecos(borde, 0.3).map(dibujarHueco).join('');
+  papel.style.clipPath = `path(evenodd, "${hoja}${huecos}")`;
 }
 
-// El filo y su sombra van solo donde está abierta
+// El filo y su sombra van solo donde ya está bien abierta
 function dibujarFilo(borde) {
-  const primero = borde.findIndex(estaAbierto);
-  const ultimo = borde.findLastIndex(estaAbierto);
-  const vuelta = darLaVuelta(borde.slice(primero - 1, ultimo + 2)).join(' ');
-  for (const linea of lineasDelFilo) linea.setAttribute('points', vuelta);
-}
-
-function estaAbierto(punto) {
-  return punto.derecha - punto.izquierda > 3;
+  const huecos = buscarHuecos(borde, 3).map(dibujarHueco).join('');
+  for (const linea of lineasDelFilo) linea.setAttribute('d', huecos);
 }
 
 
@@ -294,7 +306,7 @@ function sentirLaRotura(jalado, borde) {
 
   if (ahora > roto && avance < 1) {
     vibrar(25);
-    const abiertos = borde.filter(estaAbierto);
+    const abiertos = buscarHuecos(borde, 3).flat();
     for (let i = roto; i < ahora; i++) soltarPapelito(abiertos);
   }
   roto = ahora;
