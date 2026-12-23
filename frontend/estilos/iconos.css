@@ -1,0 +1,114 @@
+/*
+  ICONOS
+  Los círculos con un dibujo adentro. Con el mouse encima ruedan y dejan ver su nombre.
+  Se usan en el menú, en cada proyecto y en el contacto.
+  --circulo es el tamaño del círculo.
+*/
+
+
+.iconos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* En celular no hay mouse: el nombre se ve siempre, debajo del dibujo */
+.icono {
+  --circulo: 2.75rem;
+
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.icono:hover {
+  background: none;
+  color: var(--texto);
+}
+
+/* El círculo (::before) y el dibujo van en la misma casilla, uno encima del otro */
+.icono::before,
+.icono img {
+  grid-area: 1 / 1;
+  width: var(--circulo);
+  height: var(--circulo);
+}
+
+.icono::before {
+  content: '';
+  border: calc(var(--circulo) * 0.045) solid;
+  border-radius: 50%;
+}
+
+.icono img {
+  padding: calc(var(--circulo) * 0.24);
+  filter: invert(var(--voltear));
+}
+
+/* Con mouse, el nombre se esconde.
+   Al poner el mouse, el círculo rueda, se rellena y deja ver el nombre. */
+@media (hover: hover) {
+  .iconos {
+    gap: 0.5rem;
+  }
+
+  .icono {
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 0;
+    font-size: 1.125rem;
+    transition: gap 0.5s;
+  }
+
+  .icono::before,
+  .icono img {
+    grid-area: 1 / 2;
+  }
+
+  .icono img {
+    transition: rotate 0.5s;
+  }
+
+  /* 0fr es cerrado. 1fr es abierto: ocupa justo lo que mide el nombre. */
+  .icono span {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: minmax(0, 0fr);
+    overflow: hidden;
+    white-space: nowrap;
+    transition: grid-template-columns 0.5s;
+  }
+
+  .icono:hover span,
+  .icono:focus-visible span {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .icono:hover,
+  .icono:focus-visible {
+    position: relative;
+    z-index: 1;
+    gap: 0.5rem;
+  }
+
+  .icono:hover::before,
+  .icono:focus-visible::before {
+    background-color: var(--texto);
+  }
+
+  .icono:hover img,
+  .icono:focus-visible img {
+    rotate: 360deg;
+    filter: invert(calc(1 - var(--voltear)));
+  }
+
+  /* Cuando un nombre se cierra, los demás iconos se corren. Este borde invisible
+     a la derecha evita que el icono abierto se le escape al mouse. */
+  .icono:hover::after {
+    content: '';
+    position: absolute;
+    inset: 0 -1.25rem 0 0;
+  }
+}

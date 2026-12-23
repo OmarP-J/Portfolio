@@ -1,0 +1,174 @@
+/*
+  BASE
+  Los colores, la letra y lo que comparte toda la página.
+
+  Todo está escrito primero para celular:
+    lo que cambia en tablet va dentro de  @media (min-width: 600px)
+    lo que cambia en laptop va dentro de  @media (min-width: 1000px)
+
+  Medidas que cambian solas:
+    vw es el 1% del ancho de la pantalla
+    em es el tamaño de la letra donde se usa
+    clamp(mínimo, ideal, máximo) crece con la pantalla sin pasarse
+*/
+
+
+/* ---------- Colores ---------- */
+
+/* La página usa dos colores. Al tocar la O, se cambian de lugar.
+   El contacto (footer) siempre va al revés que el resto, y lo que lleve .al-reves también.
+   Los logos y las manos son negros: con --voltear en 1 se ponen blancos. */
+:root,
+[data-color='negro'] footer,
+[data-color='negro'] .al-reves {
+  --fondo: white;
+  --texto: black;
+  --gris: #5c5c5c;
+  --voltear: 0;
+}
+
+[data-color='negro'],
+footer,
+.al-reves {
+  --fondo: black;
+  --texto: white;
+  --gris: #a3a3a3;
+  --voltear: 1;
+}
+
+
+/* ---------- Letra ---------- */
+
+@font-face {
+  font-family: 'SUSE';
+  src: url('../fuentes/suse.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: 'SUSE', sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
+}
+
+/* Evita que una palabra quede sola en la última línea */
+p {
+  text-wrap: pretty;
+}
+
+/* En una lista de datos, el nombre va en gris y el dato en el color del texto */
+dt {
+  color: var(--gris);
+}
+
+
+/* ---------- Lo básico ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Los enlaces del menú no saltan: la página baja sola hasta el sitio */
+html {
+  scroll-behavior: smooth;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+/* Lo que tocas se pinta al revés */
+a:hover {
+  background: var(--texto);
+  color: var(--fondo);
+}
+
+button {
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Para quien navega con el teclado */
+:focus-visible {
+  outline: 3px solid;
+  outline-offset: 4px;
+}
+
+
+/* ---------- Márgenes y columnas ---------- */
+
+/* El margen de los lados. En pantallas gigantes crece para que nada se estire. */
+nav,
+header,
+section,
+footer {
+  padding-inline: max(5vw, (100vw - 1600px) / 2);
+}
+
+section {
+  padding-top: clamp(5rem, 7vw, 8rem);
+}
+
+/* Lo grande a la izquierda y lo pequeño a la derecha.
+   .fila      se pone en dos columnas desde tablet
+   .columnas  se pone en dos columnas desde laptop */
+.fila,
+.columnas {
+  display: grid;
+  column-gap: 2rem;
+}
+
+.columnas {
+  row-gap: 2rem;
+}
+
+@media (min-width: 600px) {
+  .fila {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+@media (min-width: 1000px) {
+  .fila,
+  .columnas {
+    grid-template-columns: 3fr 1fr;
+  }
+}
+
+
+/* ---------- Menos movimiento ---------- */
+
+/* Para quien lo pidió en su celular o computadora */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

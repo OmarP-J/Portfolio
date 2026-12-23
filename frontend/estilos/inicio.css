@@ -1,0 +1,82 @@
+/*
+  INICIO
+  El nombre de lado a lado y la presentación.
+*/
+
+
+header {
+  padding-top: 2rem;
+}
+
+/* El nombre va de lado a lado de la pantalla */
+h1 {
+  margin-left: -0.07em;
+  font-size: min(27.4vw, 487px);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+}
+
+/* La O del nombre es un botón. La letra sigue ahí, transparente, y encima va el círculo.
+   "difference" lo pone del color contrario a lo que tiene detrás. */
+.o-grande {
+  --circulo: 0.72em;
+  --fondo: black;
+  --texto: white;
+
+  position: relative;
+  width: var(--circulo);
+  height: var(--circulo);
+  margin-left: 0.06em;
+  color: transparent;
+  outline-color: var(--texto);
+  mix-blend-mode: difference;
+}
+
+.o-grande::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+/* La palabra "Toca" va en el centro y también cambia de color con lo que tiene detrás */
+.pista {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 0.15em;
+  mix-blend-mode: difference;
+  transition: opacity 0.4s 1.2s;
+}
+
+/* Se quita al bajar o al tocarla. Al subir espera 1.2 segundos, lo que tarda la O en volver. */
+.bajando .pista,
+.pista.fuera {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.presentacion {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+/* En laptop, el párrafo comparte fila con el nombre y cae en el hueco al lado de "Omar" */
+@media (min-width: 1000px) {
+  h1 {
+    grid-column: 1 / 3;
+  }
+
+  h1,
+  .presentacion {
+    grid-row: 1;
+  }
+
+  .presentacion {
+    grid-column: 2;
+    margin-top: min(6.3vw, 112px);
+    font-size: min(1.65vw, 29px);
+  }
+}

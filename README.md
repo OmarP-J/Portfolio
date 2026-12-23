@@ -1,324 +1,137 @@
-# 💼 Professional Portfolio - Full-Stack Web Application
+# Portfolio de Omar Polanco
 
-[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.109+-green.svg)](https://fastapi.tiangolo.com/)
-[![Angular](https://img.shields.io/badge/Angular-17+-red.svg)](https://angular.io/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.2+-blue.svg)](https://www.typescriptlang.org/)
+Mi página personal, en blanco y negro. Está hecha con HTML, CSS y JavaScript, sin librerías.
 
-A complete, professional, and production-ready portfolio web application built with modern technologies and clean architecture principles.
+**[Ver la página](https://portfolio-web7qek.vercel.app)**
 
-## 🎯 Project Overview
+![Recorrido por la página: el cambio de color, los proyectos, la hoja que se rompe, el libro de certificados y el celular del contacto](capturas/recorrido.webp)
 
-This is a **full-stack portfolio application** designed to showcase professional projects, skills, and experience. Built with industry best practices, clean code, and scalable architecture.
+## Qué tiene
 
-### ✨ Key Features
+- **La O del nombre es un botón.** Al tocarla, la página pasa de blanco a negro, y así la encuentras la próxima vez.
+- **Proyectos** que se abren y se cierran, con su captura, sus tecnologías y sus enlaces.
+- **Sobre mí**, detrás de una hoja de papel que unos dedos rompen mientras bajas.
+- **Certificados** en un libro que se hojea. Cada hoja trae el enlace donde se comprueba.
+- **Contacto** en un celular que dos manos traen y encienden.
 
-- **Professional Design**: Modern, responsive UI with mobile-first approach
-- **Clean Architecture**: Layered backend structure with separation of concerns
-- **Type Safety**: TypeScript frontend with strict mode enabled
-- **API Documentation**: Auto-generated OpenAPI/Swagger documentation
-- **Form Validation**: Frontend and backend validation for data integrity
-- **Error Handling**: Comprehensive error handling and user feedback
-- **Scalable**: Structured for easy maintenance and feature additions
+![La página en una laptop, una tablet y un celular](capturas/pantallas.webp)
 
----
+Se adapta a celular, tablet y laptop, se puede usar con el teclado y respeta a quien pidió menos movimiento en su equipo.
 
-## 🏗️ Project Structure
+## Verla en tu computadora
+
+1. Descarga el código: **Code > Download ZIP**.
+2. Haz doble clic en `frontend/index.html`.
+
+No hay nada que instalar.
+
+## Cómo está organizada
 
 ```
-Portfolio/
-├── backend/                 # FastAPI Backend
-│   ├── app/
-│   │   ├── core/           # Core configuration and exceptions
-│   │   ├── models/         # Domain models
-│   │   ├── schemas/        # Pydantic schemas for validation
-│   │   ├── services/       # Business logic layer
-│   │   ├── routers/        # API endpoints
-│   │   └── main.py         # Application entry point
-│   ├── requirements.txt    # Python dependencies
-│   └── .env.example        # Environment variables template
+frontend/
+├── index.html           la página: los textos y el orden en que van
 │
-└── frontend/               # Angular Frontend
-    ├── src/
-    │   ├── app/
-    │   │   ├── core/       # Core services and models
-    │   │   ├── shared/     # Shared components
-    │   │   ├── features/   # Feature modules (pages)
-    │   │   └── app.component.ts
-    │   ├── environments/   # Environment configurations
-    │   └── styles.css      # Global styles
-    ├── package.json
-    └── angular.json
+├── datos/               lo que se cambia más seguido
+│   ├── proyectos.js
+│   └── certificados.js
+│
+├── estilos/             cómo se ve
+│   ├── base.css         los colores, la letra y lo que comparte toda la página
+│   ├── iconos.css       los círculos que ruedan
+│   ├── menu.css
+│   ├── inicio.css
+│   ├── color.css        la O que gira y el cambio de blanco a negro
+│   ├── proyectos.css
+│   ├── sobre-mi.css
+│   ├── certificados.css
+│   └── contacto.css
+│
+├── scripts/             cómo se mueve
+│   ├── utilidades.js    funciones pequeñas que usan los demás
+│   ├── color.js
+│   ├── menu.js
+│   ├── proyectos.js
+│   ├── sobre-mi.js
+│   ├── certificados.js
+│   └── contacto.js
+│
+├── imagenes/
+└── fuentes/
 ```
 
----
+Cada parte de la página se llama igual en todas las carpetas. Si quieres cambiar los certificados, están en `datos/certificados.js`, `estilos/certificados.css` y `scripts/certificados.js`.
 
-## 🛠️ Technology Stack
+Todas las rutas que siguen son dentro de `frontend`.
 
-### Backend
-- **Python 3.11+** - Modern Python features
-- **FastAPI** - High-performance async web framework
-- **Pydantic** - Data validation using Python type annotations
-- **Uvicorn** - ASGI server for production
+## Agregar un proyecto
 
-### Frontend
-- **Angular 17** - Latest stable version with standalone components
-- **TypeScript 5.2+** - Strong typing and modern JavaScript features
-- **RxJS** - Reactive programming for async operations
-- **Reactive Forms** - Form handling with validation
+1. Guarda la captura en `imagenes/proyectos`. Puede ser de cualquier tamaño.
+2. Abre `datos/proyectos.js`, copia un bloque completo y pégalo arriba de todos.
+3. Cambia los textos, guarda y recarga la página.
 
-### Architecture
-- **Layered Architecture** - Clear separation between routers, services, and models
-- **SOLID Principles** - Maintainable and extensible code
-- **Clean Code** - Readable, well-documented code
-- **RESTful API** - Standard HTTP methods and status codes
+```js
+{
+  nombre: 'Mi proyecto',
+  resumen: 'App para celular',
+  descripcion: 'Qué hace, en una o dos frases.',
+  tecnologias: ['React', 'C#'],
+  imagen: 'mi-proyecto.jpg',
+  demo: '',
+  codigo: 'https://github.com/OmarP-J/mi-proyecto',
+},
+```
 
----
+Lo que no tengas se deja vacío: `''`. La página no lo muestra.
 
-## 🚀 Getting Started
+También se puede hacer desde GitHub, sin descargar nada: **Add file > Upload files** para la captura y el lápiz para editar `datos/proyectos.js`.
 
-### Prerequisites
+### Los logos de las tecnologías
 
-Make sure you have the following installed:
-- **Python 3.11 or higher** - [Download here](https://www.python.org/downloads/)
-- **Node.js 18 or higher** - [Download here](https://nodejs.org/)
-- **npm** or **yarn** - Comes with Node.js
+Salen solos: la página busca en `imagenes/logos` un archivo que se llame como la tecnología, en minúsculas y solo con letras.
 
-### 1. Clone the Repository
+| Escribes | Busca |
+| --- | --- |
+| `Spring Boot` | `springboot.svg` |
+| `Three.js` | `threejs.svg` |
+| `C#` | `csharp.svg` |
 
-git clone https://github.com/yourusername/portfolio.git
-cd Portfolio
+Ya hay algunos de más, para los próximos proyectos. Si no encuentra el logo, pone un dibujo de código. Para agregar uno, baja el SVG de [simpleicons.org](https://simpleicons.org) y guárdalo con ese nombre. Tiene que ser negro: la página lo pone blanco cuando hace falta.
 
+## Dónde cambiar cada cosa
 
-### 2. Backend Setup
+| Quiero cambiar | Archivo |
+| --- | --- |
+| Los proyectos | `datos/proyectos.js` |
+| Los certificados | `datos/certificados.js`. Cada bloque es una hoja del libro |
+| Los textos, el trabajo y los enlaces de contacto | `index.html` |
+| Los colores y la letra | `estilos/base.css` |
+| Lo que tarda en cambiar de color | `estilos/color.css`, busca `translate 0.9s` |
+| La velocidad a la que gira la O | `estilos/color.css`, busca `girar 4s` |
+| Lo que tarda la O en llegar al menú | `estilos/menu.css`, busca `--viaje 1.2s` |
+| Cuánto hay que bajar para que la hoja se rompa | `estilos/sobre-mi.css`, busca `--recorrido: 220vh` |
+| La forma de la apertura y cuándo sale cada dedo | `scripts/sobre-mi.js`, la parte que dice "Lo que puedes cambiar" |
+| Lo que tarda el celular en llegar y encender | `estilos/contacto.css`, busca `--entrada 2.2s` |
+| Lo que vibra el celular | `vibrar(25)` en `scripts/sobre-mi.js` y `vibrar([25, 80, 70])` en `scripts/contacto.js` |
 
-#### A. Navigate to backend directory
-cd backend
+Si los proyectos o los certificados no aparecen, casi siempre falta una coma o una comilla. Presiona F12 en la página y abre **Consola**: ahí dice el archivo y la línea. Mira esa y la de arriba.
 
+## Para quien programa
 
-#### B. Create a virtual environment (recommended)
-# Windows
-python -m venv venv
-venv\Scripts\activate
+- **Sin compilar.** Lo que está en el repositorio es lo que llega al navegador. Los scripts no son módulos para que la página también abra con doble clic.
+- **Las animaciones no se rompen a mitad de camino.** Cada una sale de un solo número: cuánto has bajado, o una variable de CSS registrada con `@property`. Si te detienes, se detiene; si te devuelves, se devuelve desde donde va.
+- **El cambio de color no congela la página.** Es una capa blanca con `mix-blend-mode: difference` que pasa por encima. Al terminar se cambian las variables de color y nadie nota el relevo.
+- **La hoja se rompe distinto cada vez.** El borde se calcula al azar cuando abres la página y se recorta con `clip-path`.
+- **Liviana.** La primera carga pesa menos de 400 KB. Lighthouse le da entre 98 y 100 en rendimiento, y 100 en accesibilidad, buenas prácticas y SEO, en celular y en laptop (prueba local, diciembre de 2026).
+- **La vibración** solo funciona en Android, y después de que la persona toca algo en la página. En iPhone el navegador no lo permite.
 
-# Linux/Mac
-python3 -m venv venv
-source venv/bin/activate
+## Publicarla
 
+Vercel publica cada cambio que llega a `main`. En el proyecto de Vercel, la carpeta raíz es `frontend`. El archivo `vercel.json` le avisa tres cosas: que no hay nada que compilar, que la letra va primero y a dónde mandar los enlaces de la versión anterior, como `/projects`.
 
-#### C. Install dependencies
-pip install -r requirements.txt
+Si cambia la dirección de la página, hay que cambiarla también en `og:image`, al principio de `index.html`. Es la imagen que sale al compartir el enlace.
 
+## Créditos
 
-#### D. Configure environment variables
-# Copy the example file
-cp .env.example .env
-
-# Edit .env with your settings (optional for development)
-
-
-#### E. Run the backend server
-# Development mode (with auto-reload)
-python -m app.main
-
-# Or using uvicorn directly
-uvicorn app.main:app --reload
-
-
-The backend API will be available at: **http://localhost:8000**
-- API Documentation (Swagger): **http://localhost:8000/api/docs**
-- ReDoc Documentation: **http://localhost:8000/api/redoc**
-
----
-
-### 3. Frontend Setup
-
-#### A. Open a new terminal and navigate to frontend directory
-cd frontend
-
-
-#### B. Install dependencies
-npm install
-
-
-#### C. Run the development server
-npm start
-
-
-The frontend application will be available at: **http://localhost:4200**
-
----
-
-## 📄 Available Pages
-
-### 1. **Home** (`/`)
-- Professional introduction
-- Highlights of skills and expertise
-- Call-to-action buttons
-
-### 2. **About** (`/about`)
-- Professional profile
-- Technical skills categorized by frontend, backend, and tools
-- Development philosophy and values
-
-### 3. **Projects** (`/projects`)
-- Dynamic project listing from API
-- Project cards with technologies and descriptions
-- Featured projects highlighted
-
-### 4. **Project Detail** (`/projects/:id`)
-- Full project information
-- Detailed description
-- Technologies used
-- Links to repository and live demo
-
-### 5. **Approach** (`/approach`)
-- Development methodology
-- Best practices and principles
-- Quality assurance process
-- Workflow explanation
-
-### 6. **Contact** (`/contact`)
-- Functional contact form
-- Frontend and backend validation
-- Success/error feedback
-- Alternative contact methods
-
----
-
-## 🔌 API Endpoints
-
-### Projects
-- `GET /api/projects` - Get all projects
-- `GET /api/projects/featured` - Get featured projects only
-- `GET /api/projects/{id}` - Get project details
-
-### Contact
-- `POST /api/contact` - Submit contact form
-
-### Health
-- `GET /api/health` - API health check
-
-Full API documentation available at `/api/docs` when backend is running.
-
----
-
-## 📦 Build for Production
-
-### Backend
-
-# Make sure you're in the backend directory
-cd backend
-
-# Set environment variables for production
-# Update .env file with production settings
-
-# Run with production ASGI server
-uvicorn app.main:app --host 0.0.0.0 --port 8000
-
-
-### Frontend
-
-# Make sure you're in the frontend directory
-cd frontend
-
-# Build for production
-npm run build
-
-# Output will be in dist/ directory
-
-
----
-
-## 🧪 Code Quality Features
-
-### Backend
-- ✅ **Layered Architecture** - Routers, Services, Models, Schemas
-- ✅ **Input Validation** - Pydantic schemas with type checking
-- ✅ **Error Handling** - Custom exception handlers
-- ✅ **CORS Configuration** - Configured for frontend integration
-- ✅ **Environment Configuration** - Centralized settings management
-- ✅ **Logging** - Structured logging for debugging
-
-### Frontend
-- ✅ **Modular Structure** - Feature-based organization
-- ✅ **Standalone Components** - Modern Angular architecture
-- ✅ **Type Safety** - Strict TypeScript configuration
-- ✅ **Reactive Forms** - Form validation and error handling
-- ✅ **HTTP Services** - Centralized API communication
-- ✅ **Responsive Design** - Mobile-first CSS with Flexbox and Grid
-- ✅ **Path Aliases** - Clean imports with @core, @shared, @features
-
----
-
-## 🎨 Design Principles
-
-- **Professional & Minimalist** - Clean, focused design
-- **Responsive** - Works on all devices (mobile, tablet, desktop)
-- **Accessible** - Semantic HTML and ARIA attributes
-- **Modern Typography** - Inter font for readability
-- **Consistent Color Scheme** - Professional blue palette
-- **Smooth Animations** - Subtle hover effects and transitions
-
----
-
-## 🔒 Security Features
-
-- Input validation on both frontend and backend
-- Email validation using Pydantic
-- CORS configuration for allowed origins
-- Environment variable management for sensitive data
-- HTTP-only error messages in production
-
----
-
-## 📝 Customization
-
-### Update Personal Information
-
-1. **Backend Projects** - Edit `backend/app/services/project_service.py`
-2. **Frontend Content** - Update text in component templates
-3. **Contact Links** - Update footer and contact page
-4. **Styling** - Modify component CSS files
-
-### Add New Projects
-
-Edit `backend/app/services/project_service.py` and add your project to the `_get_initial_projects()` method.
-
----
-
-## 🤝 Contributing
-
-This is a personal portfolio project, but suggestions and improvements are welcome!
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-## 📧 Contact
-
-- **Email**: your.email@example.com
-- **LinkedIn**: [Your Profile](https://linkedin.com/in/yourusername)
-- **GitHub**: [Your Profile](https://github.com/yourusername)
-
----
-
-## 📜 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-## 👏 Acknowledgments
-
-- Built with ❤️ using Angular and FastAPI
-- Designed with modern web development best practices
-- Inspired by industry-leading portfolio sites
-
----
-
-**Ready for recruiters and production deployment** ✨
+- Letra [SUSE](https://github.com/SUSE/suse-font), licencia SIL Open Font.
+- Logos de [Simple Icons](https://simpleicons.org) (CC0) y [Devicon](https://devicon.dev) (MIT). Cada logo es una marca de su dueño.
+- Manos hechas con el modelo 3D de [MakeHuman](http://www.makehumancommunity.org), licencia CC0.

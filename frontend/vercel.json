@@ -1,12 +1,26 @@
 {
-    "version": 2,
-    "buildCommand": "npm run build",
-    "outputDirectory": "dist/portfolio-frontend",
-    "framework": "angular",
-    "rewrites": [
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "redirects": [
+    { "source": "/projects/:id*", "destination": "/#proyectos" },
+    { "source": "/about", "destination": "/#sobre-mi" },
+    { "source": "/approach", "destination": "/#sobre-mi" },
+    { "source": "/contact", "destination": "/#contacto" }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
         {
-            "source": "/(.*)",
-            "destination": "/index.html"
+          "key": "Link",
+          "value": "</fuentes/suse.woff2>; rel=preload; as=font; type=\"font/woff2\"; crossorigin"
         }
-    ]
+      ]
+    },
+    {
+      "source": "/fuentes/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
 }
